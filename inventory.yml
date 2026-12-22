@@ -1,0 +1,7 @@
+---
+# One host: the Pi-hole of the home LAN, 192.168.89.44. The address, the
+# SSH user and the key come from the `pihole` entry in ~/.ssh/config (from
+# the chezmoi repository), so the inventory holds neither.
+all:
+  hosts:
+    pihole:
