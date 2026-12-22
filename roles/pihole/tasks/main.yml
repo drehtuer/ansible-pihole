@@ -1,0 +1,67 @@
+---
+- name: Check that Pi-hole is installed
+  ansible.builtin.stat:
+    path: /usr/local/bin/pihole
+  register: pihole_binary
+
+- name: Install Pi-hole
+  when: not pihole_binary.stat.exists
+  block:
+    - name: Create /etc/pihole
+      ansible.builtin.file:
+        path: /etc/pihole
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Seed pihole.toml for the unattended install
+      ansible.builtin.template:
+        src: pihole.toml.j2
+        dest: /etc/pihole/pihole.toml
+        owner: root
+        group: root
+        mode: "0644"
+        force: false
+
+    - name: Download the Pi-hole installer
+      ansible.builtin.get_url:
+        url: "{{ pihole_installer_url }}"
+        dest: /root/pihole-install.sh
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Run the Pi-hole installer unattended
+      ansible.builtin.command: bash /root/pihole-install.sh --unattended
+      args:
+        creates: /usr/local/bin/pihole
+
+- name: Enable and start pihole-FTL
+  ansible.builtin.systemd_service:
+    name: pihole-FTL
+    enabled: true
+    state: started
+
+- name: Configure pihole.toml
+  pihole_config:
+    settings: >-
+      {{ pihole_settings | combine({
+        'dns.interface': pihole_interface,
+        'dns.upstreams': pihole_upstreams,
+        'dns.hosts': pihole_local_dns_records | map(attribute='ip')
+          | zip(pihole_local_dns_records | map(attribute='name'))
+          | map('join', ' ') | list,
+        'dns.cnameRecords': pihole_cname_records | map(attribute='name')
+          | zip(pihole_cname_records | map(attribute='target'))
+          | map('join', ',') | list,
+      }) }}
+    secret_settings: "{{ pihole_secret_settings }}"
+  notify: Flush the DNS cache
+
+- name: Configure adlists, domains and clients
+  pihole_lists:
+    adlists: "{{ pihole_adlists }}"
+    domains: "{{ pihole_domains }}"
+    clients: "{{ pihole_clients }}"
+  notify: Rebuild gravity

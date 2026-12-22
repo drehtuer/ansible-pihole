@@ -1,0 +1,4 @@
+---
+# Everything, in order. Each playbook also runs on its own.
+- name: Pi-hole
+  ansible.builtin.import_playbook: pihole.yml

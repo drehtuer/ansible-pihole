@@ -1,0 +1,12 @@
+---
+# Downloads the adlists again and rebuilds gravity.db's blocking table;
+# also how FTL picks up changed domains and clients.
+- name: Rebuild gravity
+  ansible.builtin.command: pihole -g
+  changed_when: true
+
+# FTL serves cached (even stale) answers before a new local record, so a
+# changed record would only show once the old answer expires.
+- name: Flush the DNS cache
+  ansible.builtin.command: pihole reloaddns
+  changed_when: true
