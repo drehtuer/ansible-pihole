@@ -1,0 +1,6 @@
+---
+# Downloads the adlists again and rebuilds gravity.db's blocking table;
+# also how FTL picks up changed domains and clients.
+- name: Rebuild gravity
+  ansible.builtin.command: pihole -g
+  changed_when: true

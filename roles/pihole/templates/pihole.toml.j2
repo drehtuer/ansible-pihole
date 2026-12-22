@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+#
+# Seed for the Pi-hole installer on a host without Pi-hole: an
+# unattended install takes its interface and upstreams from here. FTL
+# rewrites this file with every other key on its first start, and the
+# pihole role sets the rest afterwards.
+[dns]
+  upstreams = {{ pihole_upstreams | to_json }}
+  interface = {{ pihole_interface | to_json }}

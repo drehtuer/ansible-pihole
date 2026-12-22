@@ -1,0 +1,38 @@
+---
+# Everything here is overridden in host_vars/pihole.yml; the defaults are
+# empty so a forgotten variable cannot silently configure something.
+
+# Where the Pi-hole installer comes from, for a host that has no Pi-hole
+# yet. It installs the latest release; later updates are `pihole -up`,
+# run by hand (see README.adoc).
+# yamllint disable-line rule:line-length
+pihole_installer_url: https://raw.githubusercontent.com/pi-hole/pi-hole/master/automated%20install/basic-install.sh
+
+# The network interface FTL answers on.
+pihole_interface: eth0
+
+# Upstream resolvers, in order (dns.upstreams).
+pihole_upstreams: []
+
+# Local DNS records, as shown under Settings > Local DNS Records: an A or
+# AAAA record per entry (dns.hosts), and CNAME records (dns.cnameRecords).
+#   - {ip: 192.0.2.1, name: host.example}
+pihole_local_dns_records: []
+#   - {name: alias.example, target: host.example}
+pihole_cname_records: []
+
+# Every other pihole.toml key that differs from its default, as a dotted
+# key and its value. The pihole_config module fails when the host has a
+# non-default key that is neither here nor derived from the variables
+# above, so this stays the whole list.
+pihole_settings: {}
+# The same for values that must not be printed (webserver.api.pwhash),
+# each an inline !vault string.
+pihole_secret_settings: {}
+
+# gravity.db: subscribed lists, allowed/denied domains and named clients.
+# Entries not listed are removed from the Pi-hole. See the pihole_lists
+# module for the fields.
+pihole_adlists: []
+pihole_domains: []
+pihole_clients: []
