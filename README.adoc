@@ -27,18 +27,24 @@ directly. The Pi-hole forwards to OpenDNS. Ansible does not manage the
 FRITZ!Box.
 
 The Pi-hole also answers `git.drehtuer.net` and `git.drehtuer.de` with
-10.7.0.1, the WireGuard address of carcosa where Forgejo listens. The
-FRITZ!Box joins the LAN to that tunnel. The address is defined in
+the WireGuard addresses of carcosa, 10.7.0.1 and `fd9c:a40e:a2a8::1`,
+where Forgejo listens. The FRITZ!Box joins the LAN to that tunnel. The
+addresses are defined in
 https://github.com/drehtuer/ansible-drehtuer[ansible-drehtuer] as
-`wireguard.server.ip4`; change both together.
+`wireguard.server.ip4` and `ip6`; change both together.
 
 [NOTE]
 ====
-The FRITZ!Box's DNS rebind protection drops answers that map a public
-name to a private address. For LAN clients that ask the FRITZ!Box, the
-two `git.*` names must be listed under _Home Network > Network > Network
-Settings > DNS Rebind Protection_. Set this by hand: the repository does
-not manage the FRITZ!Box.
+The FRITZ!Box routes only the tunnel's IPv4 network so far. Until it also
+routes `fd9c:a40e:a2a8::/64`, Linux clients try the IPv6 address first:
+
+* clients that race both addresses (browsers, curl, git over HTTPS) fall
+  back to IPv4 after about 0.2 s;
+* ssh waits for the TCP timeout first.
+
+The FRITZ!Box's DNS rebind protection passes these private answers on
+today. If it ever drops them, add both names as exceptions under _Home
+Network > Network > Network Settings > DNS Rebind Protection_, by hand.
 ====
 
 == Layout

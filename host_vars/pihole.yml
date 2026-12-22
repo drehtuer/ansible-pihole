@@ -16,14 +16,27 @@ pihole_upstreams:
 pihole_local_dns_records:
   - ip: 192.168.89.1
     name: fritz.box
-  # Forgejo on carcosa listens only on the WireGuard tunnel address. The
-  # FRITZ!Box joins the LAN to that tunnel (10.7.0.0/24) without a
-  # resolver, so the names must resolve to the tunnel address here. The
-  # address is defined in ansible-drehtuer as wireguard.server.ip4
+  # Forgejo on carcosa listens only on its WireGuard tunnel addresses,
+  # defined in ansible-drehtuer as wireguard.server.ip4 and .ip6
   # (inventories/group_vars/all/wireguard.yml); change both together.
+  # The FRITZ!Box joins the LAN to the tunnel without a resolver, so the
+  # names must resolve to the tunnel addresses here.
+  #
+  # Without the AAAA record, AAAA queries would be forwarded upstream and
+  # return carcosa's public address, which refuses git.*. The AAAA needs
+  # the FRITZ!Box to route the tunnel's IPv6 network fd9c:a40e:a2a8::/64,
+  # which it does not yet. Until it does, a client that tries the AAAA
+  # first (Linux with glibc's defaults ranks the ULA above IPv4) falls
+  # back to 10.7.0.1 after about 0.2 s if it races both (browsers, curl,
+  # git over HTTPS). A client that tries one address after the other,
+  # such as ssh, waits for the TCP timeout first.
   - ip: 10.7.0.1
     name: git.drehtuer.net
+  - ip: fd9c:a40e:a2a8::1
+    name: git.drehtuer.net
   - ip: 10.7.0.1
+    name: git.drehtuer.de
+  - ip: fd9c:a40e:a2a8::1
     name: git.drehtuer.de
 
 pihole_cname_records: []
@@ -32,6 +45,8 @@ pihole_cname_records: []
 # set from the variables above.
 pihole_settings:
   dns.dnssec: true
+  # No raw dnsmasq configuration; everything goes through FTL's settings.
+  misc.dnsmasq_lines: []
   # The values FTL migrated from v5. The Content-Security-Policy is an
   # older default that allows inline scripts; kept as it was.
   webserver.headers:

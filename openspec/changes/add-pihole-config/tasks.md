@@ -10,8 +10,8 @@
 
 ## 2. Verification on the Pi-hole
 
-- [ ] 2.1 Run `invoke run-playbook --playbook playbooks/pihole.yml`; verify a second run reports `changed=0`
-- [ ] 2.2 Verify `dig git.drehtuer.net @192.168.89.44` and `dig git.drehtuer.de @192.168.89.44` return 10.7.0.1, and that the AAAA query returns no address
-- [ ] 2.3 Verify a blocked domain still returns 0.0.0.0 and other lookups still resolve
-- [ ] 2.4 Verify a LAN client that uses the FRITZ!Box as its resolver gets 10.7.0.1 (the FRITZ!Box rebind protection may need both names as exceptions)
+- [x] 2.1 Run `invoke run-playbook --playbook playbooks/pihole.yml`; verify a second run reports `changed=0`
+- [x] 2.2 Verify `dig` at 192.168.89.44 returns 10.7.0.1 (A) and `fd9c:a40e:a2a8::1` (AAAA) for both `git.*` names, answered from the local records rather than forwarded
+- [x] 2.3 Verify `doubleclick.net` still returns 0.0.0.0, and that `example.com` and `fritz.box` still resolve
+- [x] 2.4 Verify the same answers through the FRITZ!Box (192.168.89.1), so rebind protection does not drop them, and that `curl https://git.drehtuer.net/` from the LAN completes the TLS handshake via 10.7.0.1
 - [ ] 2.5 Verify the lint workflow passes on the pull request

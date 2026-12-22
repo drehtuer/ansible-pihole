@@ -30,7 +30,11 @@ the public address, where the TLS handshake is refused.
     entries.
 - The starting values are read from the running Pi-hole, so the first run
   changes nothing but the new records.
-- `git.drehtuer.net` and `git.drehtuer.de` resolve to 10.7.0.1 for the LAN.
+- `git.drehtuer.net` and `git.drehtuer.de` resolve to the tunnel addresses
+  10.7.0.1 and `fd9c:a40e:a2a8::1` for the LAN. Without the AAAA record,
+  the public AAAA would be forwarded, and clients prefer it.
+- A run that changes `pihole.toml` flushes FTL's DNS cache, so a new
+  record is not hidden behind a cached upstream answer.
 - The web password hash and the clients' MAC addresses are stored as
   inline `!vault` strings.
 
@@ -38,6 +42,10 @@ the public address, where the TLS handshake is refused.
 
 - The FRITZ!Box: its DHCP, its DNS forwarding to the Pi-hole and its
   DNS rebind protection are set by hand.
+- Routing the tunnel's IPv6 network through the FRITZ!Box. That needs a
+  new WireGuard configuration for the M_HvP peer, made in
+  ansible-drehtuer. Until then, Linux clients try the AAAA first and
+  fall back to IPv4.
 - The operating system of the Pi (network, packages, updates) and Pi-hole
   version updates (`pihole -up`).
 - Groups other than `Default`.

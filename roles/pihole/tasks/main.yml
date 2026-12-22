@@ -57,6 +57,7 @@
           | map('join', ',') | list,
       }) }}
     secret_settings: "{{ pihole_secret_settings }}"
+  notify: Flush the DNS cache
 
 - name: Configure adlists, domains and clients
   pihole_lists:
