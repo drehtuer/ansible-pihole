@@ -1,5 +1,8 @@
 ---
-# Every linter, through `invoke lint`: the same command a local run uses.
+# Every linter, through `invoke lint`: the same command a local run uses,
+# in the same image as the devcontainer (.devcontainer/devcontainer.json):
+# the shared `ansible` build container of drehtuer/BuildContainers. It
+# brings uv, Python and OpenSpec; the linters come from uv.lock.
 name: lint
 
 "on":
@@ -19,15 +22,14 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    container:
+      image: >-
+        ghcr.io/drehtuer/ansible:latest@sha256:f9e71f04780b377bf15f28cdda6b3e5873b5283c525edb880362e6c9e1145e1e
     steps:
       # yamllint disable-line rule:line-length
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Install uv
-        # yamllint disable-line rule:line-length
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - run: uv sync --frozen
       - run: uv run invoke lint

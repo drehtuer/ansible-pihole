@@ -7,3 +7,4 @@
 - [x] 1.3 Add `tasks.py` and `ansible.cfg`; verify `uv run invoke --list` shows the tasks
 - [x] 1.4 Add `.github/workflows/lint.yml` and `.github/renovate.json5`; verify actionlint and zizmor pass
 - [ ] 1.5 Verify the lint workflow passes on the pull request
+- [ ] 1.6 Add `.devcontainer/devcontainer.json` and run the lint workflow in the same image; verify `invoke lint` passes in the devcontainer and in CI
