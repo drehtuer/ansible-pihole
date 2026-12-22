@@ -1,0 +1,19 @@
+# https://editorconfig.org
+#
+# Editor-side formatting. It mirrors what the linters enforce: YAML style
+# comes from .yamllint, Python style from [tool.ruff] in pyproject.toml.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 80
+
+# Prose, wrapped by paragraph rather than at a column.
+[*.{adoc,md}]
+max_line_length = off

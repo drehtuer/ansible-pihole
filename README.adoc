@@ -1,0 +1,7 @@
+= ansible-pihole
+:toc: left
+:toclevels: 2
+:sectnums:
+:icons: font
+
+Ansible configuration for the Pi-hole of the home LAN.

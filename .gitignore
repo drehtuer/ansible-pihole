@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Ansible
+.ansible/
+*.retry
+/log/
+
+# The Ansible Vault password. Never commit it, print it or copy it
+# anywhere; keep a copy in a password manager instead.
+/vault/
