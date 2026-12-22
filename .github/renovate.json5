@@ -6,6 +6,8 @@
 //
 //   * The Python toolchain in pyproject.toml + uv.lock.
 //   * GitHub Actions, pinned by commit SHA with the release as a comment.
+//   * The shared build container (ghcr.io/drehtuer/ansible), pinned by
+//     digest in .devcontainer/devcontainer.json and the lint workflow.
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
@@ -15,4 +17,12 @@
   timezone: 'Europe/Berlin',
   labels: ['dependencies'],
   osvVulnerabilityAlerts: true,
+  packageRules: [
+    {
+      // One pull request for the devcontainer and CI, so they cannot
+      // drift apart.
+      groupName: 'build container',
+      matchPackageNames: ['ghcr.io/drehtuer/**'],
+    },
+  ],
 }
