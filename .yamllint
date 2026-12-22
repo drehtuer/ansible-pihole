@@ -17,7 +17,13 @@ rules:
     forbid-explicit-octal: true
 
 # openspec/: Markdown, not YAML, apart from its config.
+# The four workflows below are written by ansible-github and overwritten by
+# its next run, so they follow that repository's rules, not these.
 ignore: |
   .venv/
   .ansible/
   openspec/
+  .github/workflows/betterleaks.yml
+  .github/workflows/claude-review.yml
+  .github/workflows/dependency-review.yml
+  .github/workflows/docs-check.yml

@@ -87,6 +87,22 @@ uv sync --frozen
 uv run invoke --list
 ----
 
+=== Devcontainer
+
+`.devcontainer/devcontainer.json` uses the shared `ansible` image of
+https://github.com/drehtuer/BuildContainers[BuildContainers], which has uv,
+Python and OpenSpec. CI lints in the same image, pinned to the same digest.
+Open the folder in VS Code, or use the devcontainer CLI:
+
+[source,bash]
+----
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . invoke lint
+----
+
+The host's `~/.ssh` and `~/.gitconfig` are mounted read-only and must exist.
+Accept the Pi-hole's SSH host key on the host first.
+
 == Linting
 
 `uv run invoke lint` runs every check, and CI (`.github/workflows/lint.yml`)
@@ -102,7 +118,7 @@ runs the same command:
 | `lint-shell` | `shellcheck` over tracked `+*.sh+` files and extension-less files with a sh/bash shebang
 | `lint-workflows` | `actionlint` and `zizmor --offline`
 | `lint-hygiene` | the prek hooks of `.pre-commit-config.yaml`, report-only
-| `lint-specs` | `openspec validate --all --strict`, where OpenSpec is installed (not in CI)
+| `lint-specs` | `openspec validate --all --strict`, where OpenSpec is installed (always in CI and the devcontainer)
 |===
 
 Actions in workflows are pinned to a full commit SHA with the release as a

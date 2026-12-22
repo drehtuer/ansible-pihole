@@ -32,6 +32,8 @@ repos:
       # Syntax of data files.
       - id: check-yaml
       - id: check-json
+        # JSON with comments, which this hook cannot parse.
+        exclude: ^\.devcontainer/devcontainer\.json$
       - id: check-json5
       - id: check-toml
 
