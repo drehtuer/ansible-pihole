@@ -1,0 +1,6 @@
+---
+# actionlint configuration, read by `invoke lint-workflows`
+# (https://github.com/rhysd/actionlint/blob/main/docs/config.md).
+# Nothing is configured yet; the file is here so the setting has a home.
+self-hosted-runner:
+  labels: []

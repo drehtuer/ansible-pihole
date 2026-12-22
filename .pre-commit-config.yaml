@@ -1,0 +1,41 @@
+---
+# Repository hygiene checks, run by prek (https://prek.j178.dev).
+#
+# `repo: builtin` hooks are prek's own implementations: nothing to download
+# and nothing to pin. `invoke lint-hygiene` runs them over every file (part
+# of `invoke lint`, and so of CI); `prek install` makes them a git hook.
+# Like the other linters they only report: the fixers run with `--check`.
+repos:
+  - repo: builtin
+    hooks:
+      # Whitespace and line endings.
+      - id: trailing-whitespace
+        args: [--check, --markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+        args: [--check]
+      - id: mixed-line-ending
+        args: [--fix=no]
+
+      # Files that break checkouts, merges or Windows clones.
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: check-symlinks
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+      # Secrets and scripts.
+      - id: detect-private-key
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+      # Syntax of data files.
+      - id: check-yaml
+      - id: check-json
+      - id: check-json5
+      - id: check-toml
+
+      # Changes go through a pull request. Only the git hook runs this
+      # one: `invoke lint` and CI also run on main, where it would always
+      # fail, so they skip it.
+      - id: no-commit-to-branch

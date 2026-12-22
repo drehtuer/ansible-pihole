@@ -1,0 +1,64 @@
+# The toolchain: ansible-core and the linters, pinned in uv.lock and
+# installed into .venv by `uv sync --frozen`. 2.22 needs Python 3.13+;
+# .python-version picks 3.14, the same as ansible-drehtuer and
+# ansible-homeassistant. The Pi-hole itself runs Raspberry Pi OS 12 with
+# Python 3.11, which ansible-core 2.22 still supports as a target.
+[project]
+name = "ansible-pihole"
+version = "0.0.0"
+description = "Ansible configuration for the Pi-hole of the home LAN"
+requires-python = ">=3.13"
+dependencies = [
+  "ansible-core>=2.22,<2.23",
+]
+
+[dependency-groups]
+dev = [
+  "actionlint-py>=1.7.12.25",
+  "ansible-lint>=26.11.1",
+  "invoke>=3.0.3",
+  "prek>=0.6.0",
+  "ruff>=0.17.6",
+  "shellcheck-py>=0.11.0.1",
+  "yamllint>=1.38.0",
+  "zizmor>=1.33.1",
+]
+
+[tool.uv]
+# A dependency manifest, not a distributable package.
+package = false
+# actionlint-py ships no wheel, only an sdist whose build downloads the
+# upstream actionlint release and checks it against the SHA-256 the
+# sdist carries; the sdist itself is hash-pinned in uv.lock. It is the
+# one package allowed to build. Drop this once a wheel is published.
+no-binary-package = ["actionlint-py"]
+
+# https://docs.astral.sh/ruff
+[tool.ruff]
+exclude = [".ansible", ".venv"]
+indent-width = 2
+# Matches .editorconfig and the line-length rule in .yamllint.
+line-length = 80
+# The modules under roles/*/library run on the Pi-hole, whose Python is
+# 3.11 (Raspberry Pi OS 12), so nothing newer than 3.11 syntax is allowed.
+target-version = "py311"
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = ["F", "E", "W", "I", "N", "D", "UP", "B", "SIM"]
+ignore = [
+  "D200",
+  # Mutually exclusive with D211, which is the one followed here.
+  "D203",
+  "D205",
+  "D212",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Ansible modules: DOCUMENTATION/EXAMPLES/RETURN must follow the imports
+# Ansible's module loader needs; the layout is Ansible's, not ours.
+"roles/*/library/*.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"

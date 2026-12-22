@@ -1,0 +1,13 @@
+---
+profile: production
+
+# .github/: workflows, checked by actionlint and zizmor.
+# openspec/: Markdown specifications.
+exclude_paths:
+  - .venv/
+  - .ansible/
+  - .github/
+  - openspec/
+
+warn_list:
+  - experimental
