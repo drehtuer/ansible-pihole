@@ -31,5 +31,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # ansible.cfg points at vault/secret.txt, which is deliberately not in
+      # the repository, and ansible-playbook stops when it is missing. The
+      # syntax check decrypts nothing, so any password will do.
+      - name: Create a throwaway Vault password file
+        run: |
+          vault_file="${RUNNER_TEMP}/vault-password"
+          echo "not-the-real-password" > "${vault_file}"
+          echo "ANSIBLE_VAULT_PASSWORD_FILE=${vault_file}" >> "${GITHUB_ENV}"
+
       - run: uv sync --frozen
       - run: uv run invoke lint
