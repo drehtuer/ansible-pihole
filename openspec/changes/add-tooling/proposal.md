@@ -22,6 +22,8 @@ following, before any role lands:
   - OpenSpec.
 - `.github/workflows/lint.yml`: runs `invoke lint`, with actions pinned by
   SHA. Renovate keeps the pins current.
+- `.devcontainer/devcontainer.json`: the `ansible` image of
+  drehtuer/BuildContainers; the lint workflow runs in the same image.
 - `ansible.cfg`: points at a gitignored Vault password file.
 
 ## Out of scope

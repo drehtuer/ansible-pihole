@@ -150,8 +150,9 @@ def lint_specs(c: Context) -> None:
   """
   Validate the OpenSpec specs and changes, where openspec is installed.
 
-  OpenSpec is a Node tool and not part of uv.lock, so CI does not run
-  this; run it locally before committing a change under openspec/.
+  OpenSpec is a Node tool and not part of uv.lock. The build container
+  has it, so CI and the devcontainer always run this; elsewhere it is
+  skipped when missing.
   """
   if shutil.which('openspec') is None:
     print('lint-specs: skipped, openspec is not installed')
