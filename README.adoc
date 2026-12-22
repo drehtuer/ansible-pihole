@@ -5,3 +5,39 @@
 :icons: font
 
 Ansible configuration for the Pi-hole of the home LAN.
+Plans and requirements live in `openspec/`.
+
+== Toolchain
+
+Needs https://docs.astral.sh/uv/[uv]. ansible-core and the linters are
+pinned in `pyproject.toml` and `uv.lock`; every command runs from the
+project's `.venv`.
+
+[source,bash]
+----
+git clone https://github.com/drehtuer/ansible-pihole.git
+cd ansible-pihole
+uv sync --frozen
+uv run invoke --list
+----
+
+== Linting
+
+`uv run invoke lint` runs every check, and CI (`.github/workflows/lint.yml`)
+runs the same command:
+
+[cols="1,3",options="header"]
+|===
+| Task | Checks
+
+| `lint-yaml` | `yamllint --strict`
+| `lint-ansible` | `ansible-lint` (`production` profile) and a syntax check of every playbook
+| `lint-python` | `ruff check` and `ruff format --check`
+| `lint-shell` | `shellcheck` over tracked `+*.sh+` files and extension-less files with a sh/bash shebang
+| `lint-workflows` | `actionlint` and `zizmor --offline`
+| `lint-hygiene` | the prek hooks of `.pre-commit-config.yaml`, report-only
+| `lint-specs` | `openspec validate --all --strict`, where OpenSpec is installed (not in CI)
+|===
+
+Actions in workflows are pinned to a full commit SHA with the release as a
+comment; Renovate moves both.

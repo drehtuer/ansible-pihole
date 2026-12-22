@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  ansible-pihole manages one Pi-hole v6 (host alias `pihole`,
+  192.168.89.44) in the home LAN 192.168.89.0/24, so it can be rebuilt
+  from this repository. The FRITZ!Box 192.168.89.1 is the LAN's router,
+  DHCP server and the DNS server its clients use; it forwards to the
+  Pi-hole. Ansible does not manage the FRITZ!Box.
+
+  A change is archived when its outcome is verified on the Pi-hole, not
+  when its code is written or merged. Specs hold requirements and
+  scenarios only; dates and evidence live in git history.
+
+rules:
+  proposal:
+    - State what is out of scope.
