@@ -1,10 +1,11 @@
 ---
-# Repository hygiene checks, run by prek (https://prek.j178.dev).
+# Managed by ansible-github (lint). Changes made here are overwritten by the
+# next playbook run; change the template in roles/github_repo/templates/lint/
+# or the settings of this repository in group_vars/all/ instead.
 #
-# `repo: builtin` hooks are prek's own implementations: nothing to download
-# and nothing to pin. `invoke lint-hygiene` runs them over every file (part
-# of `invoke lint`, and so of CI); `prek install` makes them a git hook.
-# Like the other linters they only report: the fixers run with `--check`.
+# Hooks run by prek (https://prek.j178.dev). `repo: builtin` hooks are prek's
+# own: nothing to download or pin. `prek install` sets up the git hook,
+# `prek run --all-files` checks everything.
 repos:
   - repo: builtin
     hooks:
@@ -32,12 +33,15 @@ repos:
       # Syntax of data files.
       - id: check-yaml
       - id: check-json
-        # JSON with comments, which this hook cannot parse.
-        exclude: ^\.devcontainer/devcontainer\.json$
+        exclude: ^\.(devcontainer|vscode)/.*\.json$
+      - id: check-jsonc
+        files: ^\.(devcontainer|vscode)/.*\.json$
+        types: [json]  # prek tags these files json, not jsonc
+        args: [--allow-trailing-commas]
       - id: check-json5
       - id: check-toml
+      - id: check-xml
 
-      # Changes go through a pull request. Only the git hook runs this
-      # one: `invoke lint` and CI also run on main, where it would always
-      # fail, so they skip it.
+      # Changes go through a pull request. CI skips this one: it also runs on
+      # pushes to main, where it would always fail.
       - id: no-commit-to-branch

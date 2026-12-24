@@ -1,12 +1,16 @@
 ---
+# Managed by ansible-github (lint). Changes made here are overwritten by the
+# next playbook run; change the template in roles/github_repo/templates/lint/
+# or the settings of this repository in group_vars/all/ instead.
 profile: production
 
-# .github/: workflows, checked by actionlint and zizmor.
-# openspec/: Markdown specifications.
 exclude_paths:
   - .venv/
   - .ansible/
   - .github/
+  - .pre-commit-config.yaml
+  - node_modules/
+  - build/
   - openspec/
 
 warn_list:
