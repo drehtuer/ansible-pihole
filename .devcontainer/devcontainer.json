@@ -7,7 +7,7 @@
 // .github/workflows/lint.yml together.
 {
   "name": "ansible-pihole",
-  "image": "ghcr.io/drehtuer/ansible:latest@sha256:f9e71f04780b377bf15f28cdda6b3e5873b5283c525edb880362e6c9e1145e1e",
+  "image": "ghcr.io/drehtuer/ansible:latest@sha256:65cd9f09d9d49f5ce23356e54e87152840272becb1cdc4d385567d0c2423f631",
   "remoteUser": "builder",
   // The same path as on the host: the scripts in .venv/bin name their
   // interpreter by absolute path, so one .venv works on both sides.
