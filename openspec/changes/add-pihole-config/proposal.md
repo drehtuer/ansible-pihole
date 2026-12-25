@@ -31,7 +31,8 @@ the public address, where the TLS handshake is refused.
 - The starting values are read from the running Pi-hole, so the first run
   changes nothing but the new records.
 - `git.drehtuer.net` and `git.drehtuer.de` resolve to the tunnel addresses
-  10.7.0.1 and `fd9c:a40e:a2a8::1` for the LAN. Without the AAAA record,
+  10.7.0.1 and `fd9c:a40e:a2a8::1` for the LAN, and so do the `artifacts.*`
+  names of Artifact Keeper, which listens there too. Without the AAAA record,
   the public AAAA would be forwarded, and clients prefer it.
 - A run that changes `pihole.toml` flushes FTL's DNS cache, so a new
   record is not hidden behind a cached upstream answer.

@@ -16,14 +16,15 @@ pihole_upstreams:
 pihole_local_dns_records:
   - ip: 192.168.89.1
     name: fritz.box
-  # Forgejo on carcosa listens only on its WireGuard tunnel addresses,
-  # defined in ansible-drehtuer as wireguard.server.ip4 and .ip6
-  # (inventories/group_vars/all/wireguard.yml); change both together.
+  # Forgejo (git.*) and Artifact Keeper (artifacts.*) on carcosa listen
+  # only on its WireGuard tunnel addresses, defined in ansible-drehtuer as
+  # wireguard.server.ip4 and .ip6 (inventories/group_vars/all/
+  # wireguard.yml); change both together.
   # The FRITZ!Box joins the LAN to the tunnel without a resolver, so the
   # names must resolve to the tunnel addresses here.
   #
   # Without the AAAA record, AAAA queries would be forwarded upstream and
-  # return carcosa's public address, which refuses git.*. The AAAA needs
+  # return carcosa's public address, which refuses both. The AAAA needs
   # the FRITZ!Box to route the tunnel's IPv6 network fd9c:a40e:a2a8::/64,
   # which it does not yet. Until it does, a client that tries the AAAA
   # first (Linux with glibc's defaults ranks the ULA above IPv4) falls
@@ -38,6 +39,14 @@ pihole_local_dns_records:
     name: git.drehtuer.de
   - ip: fd9c:a40e:a2a8::1
     name: git.drehtuer.de
+  - ip: 10.7.0.1
+    name: artifacts.drehtuer.net
+  - ip: fd9c:a40e:a2a8::1
+    name: artifacts.drehtuer.net
+  - ip: 10.7.0.1
+    name: artifacts.drehtuer.de
+  - ip: fd9c:a40e:a2a8::1
+    name: artifacts.drehtuer.de
 
 pihole_cname_records: []
 
