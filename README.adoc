@@ -26,9 +26,10 @@ shows them as coming from the FRITZ!Box. A few clients query the Pi-hole
 directly. The Pi-hole forwards to OpenDNS. Ansible does not manage the
 FRITZ!Box.
 
-The Pi-hole also answers `git.drehtuer.net` and `git.drehtuer.de` with
-the WireGuard addresses of carcosa, 10.7.0.1 and `fd9c:a40e:a2a8::1`,
-where Forgejo listens. The FRITZ!Box joins the LAN to that tunnel. The
+The Pi-hole also answers `git.drehtuer.net` and `artifacts.drehtuer.net`,
+and both names under `drehtuer.de`, with the WireGuard addresses of
+carcosa, 10.7.0.1 and `fd9c:a40e:a2a8::1`, where Forgejo and Artifact
+Keeper listen. The FRITZ!Box joins the LAN to that tunnel. The
 addresses are defined in
 https://github.com/drehtuer/ansible-drehtuer[ansible-drehtuer] as
 `wireguard.server.ip4` and `ip6`; change both together.
@@ -43,7 +44,7 @@ routes `fd9c:a40e:a2a8::/64`, Linux clients try the IPv6 address first:
 * ssh waits for the TCP timeout first.
 
 The FRITZ!Box's DNS rebind protection passes these private answers on
-today. If it ever drops them, add both names as exceptions under _Home
+today. If it ever drops them, add all four names as exceptions under _Home
 Network > Network > Network Settings > DNS Rebind Protection_, by hand.
 ====
 

@@ -9,21 +9,21 @@ The Pi-hole SHALL answer the names in `pihole_local_dns_records` with their addr
 - **WHEN** a LAN client queries `fritz.box` at 192.168.89.44
 - **THEN** the answer is 192.168.89.1
 
-### Requirement: Forgejo through the WireGuard tunnel
-`git.drehtuer.net` and `git.drehtuer.de` SHALL resolve, for the LAN, to carcosa's WireGuard server addresses 10.7.0.1 and `fd9c:a40e:a2a8::1`, and SHALL NOT resolve to carcosa's public addresses. The addresses SHALL match `wireguard.server.ip4` and `wireguard.server.ip6` in ansible-drehtuer.
+### Requirement: Forgejo and Artifact Keeper through the WireGuard tunnel
+`git.drehtuer.net`, `git.drehtuer.de`, `artifacts.drehtuer.net` and `artifacts.drehtuer.de` SHALL resolve, for the LAN, to carcosa's WireGuard server addresses 10.7.0.1 and `fd9c:a40e:a2a8::1`, and SHALL NOT resolve to carcosa's public addresses. The addresses SHALL match `wireguard.server.ip4` and `wireguard.server.ip6` in ansible-drehtuer.
 
 #### Scenario: IPv4 lookup
 - **WHEN** a LAN client runs `dig git.drehtuer.net @192.168.89.44`
-- **THEN** the answer is 10.7.0.1, and the same holds for `git.drehtuer.de`
+- **THEN** the answer is 10.7.0.1, and the same holds for the other three names
 
 #### Scenario: IPv6 lookup
 - **WHEN** a LAN client queries the AAAA record of `git.drehtuer.net` at 192.168.89.44
 - **THEN** the answer is `fd9c:a40e:a2a8::1`, not the public address of carcosa
 
 #### Scenario: Through the FRITZ!Box
-- **WHEN** a LAN client queries either name at the FRITZ!Box 192.168.89.1
+- **WHEN** a LAN client queries any of the names at the FRITZ!Box 192.168.89.1
 - **THEN** it gets the same answers
 
 #### Scenario: HTTPS from the LAN
-- **WHEN** a LAN machine requests `https://git.drehtuer.net/`
+- **WHEN** a LAN machine requests `https://git.drehtuer.net/` or `https://artifacts.drehtuer.net/`
 - **THEN** the TLS handshake succeeds
