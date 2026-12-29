@@ -63,8 +63,11 @@ pihole_cname_records: []
 # set from the variables above.
 pihole_settings:
   dns.dnssec: true
-  # No raw dnsmasq configuration; everything goes through FTL's settings.
-  misc.dnsmasq_lines: []
+  # The only raw dnsmasq configuration: rethink.lan with a TTL of 60 s.
+  # pihole_local_dns_records cannot state a TTL; its records are answered
+  # with 0. Every other record belongs there.
+  misc.dnsmasq_lines:
+    - host-record=rethink.lan,192.168.89.47,60
   # The values FTL migrated from v5. The Content-Security-Policy is an
   # older default that allows inline scripts; kept as it was.
   webserver.headers:
