@@ -34,6 +34,10 @@ addresses are defined in
 https://github.com/drehtuer/ansible-drehtuer[ansible-drehtuer] as
 `wireguard.server.ip4` and `ip6`; change both together.
 
+`rethink.lan` (192.168.89.47) is a raw dnsmasq line in
+`misc.dnsmasq_lines` instead of a local DNS record, because it has its own
+TTL of 60 seconds.
+
 [NOTE]
 ====
 The FRITZ!Box routes only the tunnel's IPv4 network so far. Until it also
